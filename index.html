@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frohe Weihnachten, Oma ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: #fff8e9;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at top, #315c43, transparent 60%),
+    linear-gradient(160deg, #102d22, #183d2d, #10251e);
+}
+
+/* Animationen im Hintergrund */
+
+#snow, #stars, #hearts {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.snowflake {
+  position: absolute;
+  top: -30px;
+  color: white;
+  text-shadow: 0 0 12px white;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(-5vh) rotate(0deg);
+    opacity: 0;
+  }
+  15% { opacity: .9; }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.star {
+  position: absolute;
+  color: #ffe6a1;
+  animation: sparkle 2s infinite alternate;
+}
+
+@keyframes sparkle {
+  from {
+    opacity: .15;
+    transform: scale(.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+.heart {
+  position: absolute;
+  bottom: -30px;
+  color: #f2a5a5;
+  animation: heartFloat linear infinite;
+}
+
+@keyframes heartFloat {
+  0% {
+    transform: translateY(0) scale(.7);
+    opacity: 0;
+  }
+  20% { opacity: .7; }
+  100% {
+    transform: translateY(-110vh) translateX(35px) scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* Lichterkette */
+
+.lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 45px;
+  display: flex;
+  justify-content: space-around;
+  z-index: 5;
+  pointer-events: none;
+  border-top: 3px solid #283c2b;
+}
+
+.bulb {
+  width: 13px;
+  height: 18px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: #ffe49a;
+  box-shadow: 0 0 12px #ffe49a, 0 0 25px #ffe49a;
+  animation: blink 1.5s infinite alternate;
+}
+
+.bulb:nth-child(3n) {
+  background: #f18b8b;
+  box-shadow: 0 0 15px #f18b8b;
+}
+
+.bulb:nth-child(2n) {
+  animation-delay: .6s;
+}
+
+@keyframes blink {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
+
+/* Inhalt */
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+header {
+  min-height: 95vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 90px 20px;
+}
+
+.hero {
+  max-width: 850px;
+}
+
+.eyebrow {
+  color: #e8c98d;
+  letter-spacing: 5px;
+  font: 11px Arial, sans-serif;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  line-height: 1;
+  margin: 30px 0;
+  text-shadow: 0 0 35px #e8c98d55;
+}
+
+h1 span {
+  display: block;
+  color: #e8c98d;
+  font-style: italic;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: 25px auto;
+  color: #e1eee3;
+  font-size: 19px;
+  line-height: 1.8;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 15px 28px;
+  border: 1px solid #e8c98d;
+  border-radius: 30px;
+  color: #f9e4b7;
+  text-decoration: none;
+  font: 12px Arial, sans-serif;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.button:hover {
+  background: #e8c98d;
+  color: #173326;
+  transform: translateY(-4px);
+}
+
+.decoration {
+  font-size: 32px;
+  letter-spacing: 12px;
+  margin: 25px 0;
+}
+
+/* Brief */
+
+main {
+  padding: 0 18px 80px;
+}
+
+.letter {
+  max-width: 790px;
+  margin: -30px auto 90px;
+  padding: clamp(30px, 7vw, 65px);
+  background: linear-gradient(145deg, #fff9eb, #eee0c7);
+  color: #344536;
+  border-radius: 9px;
+  box-shadow: 0 25px 90px #0008;
+  position: relative;
+}
+
+.letter::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #c5a775;
+  pointer-events: none;
+}
+
+.letter-label {
+  text-align: center;
+  color: #a17c49;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.letter h2 {
+  text-align: center;
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  font-weight: normal;
+  color: #31543a;
+  margin: 25px 0 35px;
+}
+
+.letter p {
+  font-size: clamp(16px, 2vw, 18px);
+  line-height: 2;
+  margin-bottom: 22px;
+}
+
+.letter .sign {
+  color: #a16c43;
+  font-size: 22px;
+  font-style: italic;
+  margin-top: 35px;
+}
+
+.divider {
+  text-align: center;
+  color: #b38b51;
+  font-size: 28px;
+  margin: 30px 0;
+}
+
+/* Schluss */
+
+footer {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+footer h2 {
+  color: #e8c98d;
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
+  font-style: italic;
+  text-shadow: 0 0 30px #e8c98d66;
+}
+
+footer p {
+  color: #e1eee3;
+  letter-spacing: 2px;
+}
+
+@media(max-width:600px) {
+  header {
+    min-height: 85vh;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="snow"></div>
+<div id="stars"></div>
+<div id="hearts"></div>
+<div class="lights" id="lights"></div>
+
+<div class="content">
+
+<header>
+  <div class="hero">
+
+    <div class="eyebrow">
+      Ein Weihnachtsgruß von Herzen
+    </div>
+
+    <div class="decoration">🎄 ✨ 🎄</div>
+
+    <h1>
+      Frohe Weihnachten
+      <span>Liebe Oma ❤️</span>
+    </h1>
+
+    <p>
+      Ein kleiner Weihnachtsgruß für einen ganz
+      besonderen Menschen. Weil du es verdient hast,
+      dass man dir einmal Danke sagt.
+    </p>
+
+    <a href="#brief" class="button">
+      DEIN BRIEF ↓
+    </a>
+
+  </div>
+</header>
+
+<main>
+
+<article class="letter" id="brief">
+
+  <div class="letter-label">
+    Mit ganz viel Liebe geschrieben
+  </div>
+
+  <h2>Liebe Oma, ❤️</h2>
+
+  <p>
+    ich wünsche dir wunderschöne Weihnachten
+    und eine gemütliche Zeit mit ganz viel Freude.
+  </p>
+
+  <p>
+    Danke, dass du immer so lieb bist und
+    so viel für unsere Familie machst.
+  </p>
+
+  <p>
+    Ich freue mich über die schönen Momente
+    mit dir und hoffe, dass wir noch ganz
+    viele davon erleben.
+  </p>
+
+  <p>
+    Genieß die Feiertage, lass es dir gut gehen
+    und bleib genauso toll, wie du bist!
+  </p>
+
+  <p>
+    Ich hab dich ganz doll lieb und wünsche dir
+    ganz viel Glück und Gesundheit fürs neue Jahr.
+  </p>
+
+  <div class="divider">
+    ❄ ✦ ❤️ ✦ ❄
+  </div>
+
+  <p class="sign">
+    In Liebe ❤️
+  </p>
+
+</article>
+
+</main>
+
+<footer>
+
+  <div class="decoration">
+    🎁 ❄ 🎄 ❄ 🎁
+  </div>
+
+  <h2>Frohe Weihnachten, Oma!</h2>
+
+  <p>Du bist etwas ganz Besonderes. ❤️</p>
+
+</footer>
+
+</div>
+
+<script>
+
+// Schneeflocken
+
+const snow = document.getElementById("snow");
+
+for (let i = 0; i < 110; i++) {
+  const flake = document.createElement("div");
+
+  flake.className = "snowflake";
+  flake.textContent = ["❄", "❅", "❆", "·"][
+    Math.floor(Math.random() * 4)
+  ];
+
+  flake.style.left = Math.random() * 100 + "%";
+  flake.style.fontSize = (10 + Math.random() * 19) + "px";
+  flake.style.animationDuration = (7 + Math.random() * 15) + "s";
+  flake.style.animationDelay = (-Math.random() * 20) + "s";
+
+  snow.appendChild(flake);
+}
+
+// Schwebende Herzen
+
+const hearts = document.getElementById("hearts");
+
+for (let i = 0; i < 16; i++) {
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.textContent = "♥";
+
+  heart.style.left = Math.random() * 100 + "%";
+  heart.style.fontSize = (12 + Math.random() * 18) + "px";
+  heart.style.animationDuration = (12 + Math.random() * 14) + "s";
+  heart.style.animationDelay = (-Math.random() * 20) + "s";
+
+  hearts.appendChild(heart);
+}
+
+// Funkelnde Sterne
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 75; i++) {
+  const star = document.createElement("div");
+
+  star.className = "star";
+  star.textContent = "✦";
+
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.fontSize = (5 + Math.random() * 12) + "px";
+  star.style.animationDelay = Math.random() * 3 + "s";
+
+  stars.appendChild(star);
+}
+
+// Weihnachtslichter
+
+const lights = document.getElementById("lights");
+
+for (let i = 0; i < 28; i++) {
+  const bulb = document.createElement("div");
+
+  bulb.className = "bulb";
+  bulb.style.animationDelay = Math.random() * 2 + "s";
+
+  lights.appendChild(bulb);
+}
+
+</script>
+
+</body>
+</html>
